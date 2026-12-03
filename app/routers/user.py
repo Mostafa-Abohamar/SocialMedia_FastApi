@@ -28,7 +28,6 @@ def create_user(
         )
     hashed_password = hash(user.password)
     user.password = hashed_password
-    print(user.password)
     new_user = models.User(email=email, password=user.password)
     db.add(new_user)
     try:

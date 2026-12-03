@@ -1,4 +1,4 @@
-from fastapi import Depends, status, HTTPException, Response, APIRouter
+from fastapi import Depends, status, HTTPException, APIRouter
 from .. import schemas, database, models, oauth2
 from sqlalchemy.orm import Session
 
@@ -11,7 +11,7 @@ def vote(
     db: Session = Depends(database.get_db),
     current_user: models.User = Depends(oauth2.get_current_user),
 ):
-    post = db.query(models.Post).filter(models.Post.id == id).first()
+    post = db.query(models.Post).filter(models.Post.id == vote.post_id).first()
     if not post:
         raise HTTPException(status_code=404, detail=f"Post with id {id} does not exist")
     vote_query = db.query(models.Vote).filter(

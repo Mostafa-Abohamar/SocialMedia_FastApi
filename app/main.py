@@ -1,5 +1,4 @@
-from fastapi import FastAPI, APIRouter
-from app.routers import auth
+from fastapi import FastAPI
 from . import models
 from .database import engine
 from .routers import post, user, auth, votes
@@ -14,9 +13,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-router = APIRouter()
-
 
 models.Base.metadata.create_all(bind=engine)
 

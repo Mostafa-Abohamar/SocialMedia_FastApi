@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional, Literal
+from typing import Literal
 from pydantic import BaseModel, EmailStr, field_validator
 
 
@@ -60,16 +60,6 @@ class UserResponse(BaseModel):
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
-
-
-class Token(BaseModel):
-    id: Optional[int] = None
-    access_token: str
-    token_type: str
-
-
-# class TokenData(BaseModel):
-# id: Optional[str] = None
 
 
 class LoginResponse(BaseModel):

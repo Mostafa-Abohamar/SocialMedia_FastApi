@@ -1,4 +1,3 @@
-from app.database import get_db
 from . import models
 from jose import jwt, JWTError
 from datetime import datetime, timedelta
@@ -7,6 +6,7 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 
 from app.config import settings
+from app.database import get_db
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
