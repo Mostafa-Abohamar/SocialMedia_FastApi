@@ -11,6 +11,7 @@ router = APIRouter(prefix="/posts", tags=["Posts"])
 @router.get("/", response_model=schemas.PostResponse)
 def get_posts(
     db: Session = Depends(get_db),
+    user: models.User = Depends(oauth2.get_current_user),
     limit: int = 5,
     skip: int = 0,
     search: Optional[str] = "",
@@ -51,7 +52,11 @@ def create_post(
 
 
 @router.get("/{id}", response_model=schemas.PostWithVotes)
-def get_post(id: int, db: Session = Depends(get_db)):
+def get_post(
+    id: int,
+    db: Session = Depends(get_db),
+    user: models.User = Depends(oauth2.get_current_user),
+):
     result = (
         db.query(models.Post, func.count(models.Vote.post_id).label("votes"))
         .join(models.Vote, models.Vote.post_id == models.Post.id, isouter=True)

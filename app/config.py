@@ -1,4 +1,3 @@
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,6 +10,14 @@ class Settings(BaseSettings):
     secret_key: str
     algorithm: str
     access_token_expire_minutes: int
+    testing_database_hostname: str
+    testing_database_password: str
+    testing_database_username: str
+    testing_database_port: int
+    testing_database_name: str
+    testing_secret_key: str
+    testing_algorithm: str
+    testing_access_token_expire_minutes: int
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -18,4 +25,4 @@ class Settings(BaseSettings):
     )
 
 
-settings = Settings()
+settings = Settings()  # pyright:ignore

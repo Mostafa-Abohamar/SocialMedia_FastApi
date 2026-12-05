@@ -9,6 +9,13 @@ class PostBase(BaseModel):
     published: bool = True
 
 
+class UserResponse(BaseModel):
+    id: int
+    email: EmailStr
+    created_at: datetime
+    model_config = {"from_attributes": True}
+
+
 class PostCreate(PostBase):
     pass
 
@@ -28,6 +35,9 @@ class PostWithVotes(Post):
 class PostOut(BaseModel):
     post: Post
     votes: int
+
+    class Config:
+        orm_mode = True
 
 
 class PostResponse(BaseModel):
@@ -50,13 +60,6 @@ class UserCreate(BaseModel):
         return password
 
 
-class UserResponse(BaseModel):
-    id: int
-    email: EmailStr
-    created_at: datetime
-    model_config = {"from_attributes": True}
-
-
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
@@ -70,3 +73,8 @@ class LoginResponse(BaseModel):
 class Vote(BaseModel):
     post_id: int
     dir: Literal[0, 1]
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
