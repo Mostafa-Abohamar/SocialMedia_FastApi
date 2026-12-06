@@ -3,7 +3,7 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 from app.config import settings
 
-SQLALCHEMY_DATABASE_URL = URL.create(
+SQLALCHEMY_DATABASE_URL = settings.database_url or URL.create(
     "postgresql",
     username=settings.database_username,
     password=settings.database_password,

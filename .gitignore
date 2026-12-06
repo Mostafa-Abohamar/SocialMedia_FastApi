@@ -22,6 +22,8 @@ htmlcov/
 # Logs
 *.log
 logs/
+*.md
+*.json
 
 # Editors and OS files
 .vscode/
@@ -31,3 +33,5 @@ Thumbs.db
 
 # Jupyter notebooks
 *.ipynb
+.neon
+node_modules/

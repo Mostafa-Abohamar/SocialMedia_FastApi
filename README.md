@@ -71,7 +71,9 @@ TESTING_ALGORITHM=HS256
 TESTING_ACCESS_TOKEN_EXPIRE_MINUTES=30
 ```
 
-The application settings require both the normal and testing variable groups.
+`SECRET_KEY` is required. The database and testing settings have local defaults and can be overridden with environment variables.
+When `DATABASE_URL` is set, the app uses it instead of the individual `DATABASE_*` connection fields. Neon setup writes this URL to `.env`.
+For Neon migrations, set `DATABASE_URL_UNPOOLED` to the direct (non-pooled) connection string; the application continues to use the pooled `DATABASE_URL`.
 
 ## Run Locally
 
@@ -114,6 +116,15 @@ To remove the PostgreSQL volume as well:
 ```powershell
 docker compose down -v
 ```
+
+## Deploy to Render with Neon
+
+The `render.yaml` Blueprint deploys the API in Frankfurt, close to the linked Neon project. It uses Neon for PostgreSQL and does not create a separate Render database.
+
+1. Push this repository to GitHub and open [Render Blueprints](https://dashboard.render.com/blueprints).
+2. Connect this repository and deploy the `render.yaml` Blueprint.
+3. When prompted, set `DATABASE_URL` to Neon's pooled connection string and `DATABASE_URL_UNPOOLED` to its direct connection string. Keep both values private; Render stores them as service environment variables.
+4. Render applies Alembic migrations before starting the API. After deploy, open the service URL and `/docs`.
 
 ## Database Migrations
 
